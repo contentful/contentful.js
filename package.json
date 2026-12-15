@@ -183,7 +183,7 @@
   "overrides": {
     "minimatch": "^11.0.8",
     "picomatch": "^4.0.4",
-    "glob": "^14.0.6",
+    "glob": "^15.0.0",
     "tar": "^8.0.2",
     "tuf-js": "^6.0.1",
     "@tufjs/models": "^5.0.3",
