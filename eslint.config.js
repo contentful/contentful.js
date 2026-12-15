@@ -2,6 +2,7 @@
 
 import eslint from '@eslint/js'
 import tseslint from 'typescript-eslint'
+import globals from 'globals'
 
 export default tseslint.config(
   {
@@ -9,6 +10,13 @@ export default tseslint.config(
   },
   eslint.configs.recommended,
   tseslint.configs.recommended,
+  // Root-level Node config files (rollup.config.js, etc.)
+  {
+    files: ['*.js'],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
   // Library
   {
     files: ['lib/**/*'],

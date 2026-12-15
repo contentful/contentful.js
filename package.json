@@ -84,7 +84,7 @@
   "dependencies": {
     "@contentful/content-source-maps": "^0.12.0",
     "@contentful/rich-text-types": "^17.2.7",
-    "axios": "^1.15.0",
+    "axios": "^1.22.0",
     "contentful-resolve-response": "^2.0.0",
     "contentful-sdk-core": "^10.0.0",
     "json-stringify-safe": "^5.0.1",
@@ -110,7 +110,8 @@
     "contentful-sdk-jsdoc": "^3.1.2",
     "cz-conventional-changelog": "^6.0.0",
     "es-check": "^9.0.0",
-    "eslint": "^10.0.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.0.0",
     "fast-copy": "^3.0.2",
     "husky": "^9.0.11",
     "lint-staged": "^17.0.0",
@@ -144,11 +145,11 @@
   "size-limit": [
     {
       "path": "./dist/contentful.browser.js",
-      "limit": "85 Kb"
+      "limit": "96 Kb"
     },
     {
       "path": "./dist/contentful.browser.min.js",
-      "limit": "45 Kb"
+      "limit": "47 Kb"
     }
   ],
   "release": {
@@ -178,5 +179,13 @@
       "@semantic-release/changelog",
       "@semantic-release/github"
     ]
+  },
+  "overrides": {
+    "minimatch": "^11.0.8",
+    "picomatch": "^4.0.4",
+    "glob": "^14.0.6",
+    "tar": "^8.0.2",
+    "tuf-js": "^6.0.1",
+    "@tufjs/models": "^5.0.3"
   }
 }

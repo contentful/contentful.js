@@ -133,6 +133,9 @@ const browserConfig = {
             regenerator: true,
           },
         ],
+        // preset-env's target detection can stop downleveling this once browserslist
+        // data considers it supported, but we need it transformed to stay ES2018-compatible
+        '@babel/plugin-transform-optional-catch-binding',
       ],
     }),
   ],
