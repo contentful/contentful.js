@@ -152,7 +152,9 @@ async function getSyncPage(
       nextSyncToken: getToken(data.nextSyncUrl),
     }
   } else {
-    return { items: [] }
+    // A page without a next page or sync URL is the last page: keep the
+    // items collected so far instead of discarding them.
+    return { items }
   }
 }
 
@@ -161,6 +163,11 @@ async function getSyncPage(
  * @private
  */
 function getToken(url: string) {
-  const urlParts = url.split('?')
-  return urlParts.length > 0 ? urlParts[1].replace('sync_token=', '') : ''
+  const queryString = url.split('?')[1]
+
+  if (!queryString) {
+    return ''
+  }
+
+  return new URLSearchParams(queryString).get('sync_token') ?? ''
 }
