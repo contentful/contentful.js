@@ -99,6 +99,31 @@ describe('paged-sync', () => {
     })
   })
 
+  test('Returns items when the response has no next page or sync URL', async () => {
+    http.get.mockResolvedValue({
+      data: {
+        items: [createEntry('1'), createAsset('1')],
+      },
+    })
+
+    const response = await pagedSync(http, { initial: true })
+    expect(response.entries).toHaveLength(1)
+    expect(response.assets).toHaveLength(1)
+    expect(response.nextSyncToken).toBeUndefined()
+  })
+
+  test('Extracts the sync token when the URL has other query parameters', async () => {
+    http.get.mockResolvedValue({
+      data: {
+        items: [],
+        nextSyncUrl: 'http://nextsyncurl?foo=1&sync_token=nextsynctoken&bar=2',
+      },
+    })
+
+    const response = await pagedSync(http, { initial: true })
+    expect(response.nextSyncToken).toEqual('nextsynctoken')
+  })
+
   test('Initial sync with one page', async () => {
     const entryWithLink = createLinkedEntry()
 
